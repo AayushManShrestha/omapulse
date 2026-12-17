@@ -130,6 +130,11 @@ setup_blur() {
   fi
 
   if [[ $choice != yes ]]; then
+    if ! (exec </dev/tty) 2>/dev/null; then
+      note "Liquid Glass won't be frosted until Hyprland blurs the bar's popups."
+      note "Run again with --blur to add that rule."
+      return
+    fi
     echo
     echo "  The Liquid Glass look is see-through. To frost the desktop behind it,"
     echo "  Hyprland needs a blur rule for the bar's popups in"
@@ -178,8 +183,20 @@ uninstall() {
   fi
   rm -f "$PREFS"
 
-  if [[ -f $HYPR_LOOK ]] && grep -qF "$MARK_BEGIN" "$HYPR_LOOK"; then
-    sed -i "\|^$MARK_BEGIN\$|,\|^$MARK_END\$|d" "$HYPR_LOOK"
+  if [[ -f $HYPR_LOOK ]] && grep -qF -- "$MARK_BEGIN" "$HYPR_LOOK"; then
+    # Drop the block and the blank line the installer put before it.
+    local tmp
+    tmp=$(mktemp)
+    awk -v b="$MARK_BEGIN" -v e="$MARK_END" '
+      skip { if ($0 == e) skip = 0; next }
+      $0 == b { skip = 1; blank = 0; next }
+      { if (blank) print ""; blank = 0 }
+      $0 == "" { blank = 1; next }
+      { print }
+      END { if (blank) print "" }
+    ' "$HYPR_LOOK" >"$tmp"
+    cat "$tmp" >"$HYPR_LOOK"
+    rm -f "$tmp"
     if command -v hyprctl >/dev/null; then
       hyprctl reload >/dev/null 2>&1 || true
     fi
