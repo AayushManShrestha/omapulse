@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "id": "aayush.vice-vitals",
-  "name": "Vice Vitals",
+  "id": "aayush.omapulse",
+  "name": "OmaPulse",
   "version": "1.0.0",
   "author": "Aayush",
   "license": "MIT",
@@ -13,7 +13,7 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "Vice Vitals",
+    "displayName": "OmaPulse",
     "description": "CPU and memory at a glance; click for the full card, right-click for btop, middle-click to cycle Classic, Liquid Glass and Vice.",
     "category": "Info",
     "allowMultiple": false,

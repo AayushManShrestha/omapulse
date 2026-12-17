@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Vice Vitals: install, update or remove the widget on an Omarchy bar.
+# OmaPulse: install, update or remove the widget on an Omarchy bar.
 #
-#   curl -fsSL https://raw.githubusercontent.com/AayushManShrestha/omarchy-vice-vitals/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/AayushManShrestha/omapulse/main/install.sh | bash
 #
 # Run it again to update. Options go after `bash -s --` when piped:
 #   --blur       add the Hyprland blur rule for Liquid Glass without asking
@@ -13,14 +13,14 @@
 
 set -euo pipefail
 
-REPO_URL="${VICE_VITALS_REPO:-https://github.com/AayushManShrestha/omarchy-vice-vitals.git}"
-ID="aayush.vice-vitals"
+REPO_URL="${OMAPULSE_REPO:-https://github.com/AayushManShrestha/omapulse.git}"
+ID="aayush.omapulse"
 PLUGINS_DIR="$HOME/.config/omarchy/plugins"
 TARGET="$PLUGINS_DIR/$ID"
 PREFS="$HOME/.local/state/omarchy/$ID.json"
 HYPR_LOOK="$HOME/.config/hypr/looknfeel.lua"
-MARK_BEGIN="-- >>> vice-vitals: blur behind the bar's popups (Liquid Glass)"
-MARK_END="-- <<< vice-vitals"
+MARK_BEGIN="-- >>> omapulse: blur behind the bar's popups (Liquid Glass)"
+MARK_END="-- <<< omapulse"
 
 if [[ -t 1 ]]; then
   BOLD=$'\e[1m' DIM=$'\e[2m' PINK=$'\e[38;5;205m' RED=$'\e[31m' RESET=$'\e[0m'
@@ -37,9 +37,9 @@ die() {
 
 usage() {
   cat <<'USAGE'
-Vice Vitals installer for Omarchy.
+OmaPulse installer for Omarchy.
 
-  curl -fsSL https://raw.githubusercontent.com/AayushManShrestha/omarchy-vice-vitals/main/install.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/AayushManShrestha/omapulse/main/install.sh | bash
 
 Run it again to update. Options (after `bash -s --` when piped):
   --blur       add the Hyprland blur rule for Liquid Glass without asking
@@ -59,7 +59,7 @@ ask() {
 }
 
 preflight() {
-  [[ $(uname -s) == Linux ]] || die "Vice Vitals runs on Omarchy (Linux)."
+  [[ $(uname -s) == Linux ]] || die "OmaPulse runs on Omarchy (Linux)."
   command -v omarchy >/dev/null || die "Omarchy isn't installed. See https://omarchy.org"
   command -v omarchy-plugin-add >/dev/null ||
     die "this Omarchy has no shell plugins yet. Update it with: omarchy update"
@@ -84,7 +84,7 @@ install_plugin() {
   fi
 
   if [[ -d $TARGET/.git ]]; then
-    say "Updating Vice Vitals"
+    say "Updating OmaPulse"
     local before after
     before=$(git -C "$TARGET" rev-parse HEAD)
     omarchy-plugin-update "$ID" --yes
@@ -104,7 +104,7 @@ install_plugin() {
     replaced=1
   fi
 
-  say "Installing Vice Vitals"
+  say "Installing OmaPulse"
   omarchy-plugin-add "$REPO_URL" --enable --yes
   # Put it first in the bar's right section, left of the tray and clock.
   omarchy-plugin-enable "$ID" --section right --index 0 >/dev/null ||
@@ -147,7 +147,7 @@ setup_blur() {
 
   local before after
   before=$(hyprctl configerrors 2>/dev/null || true)
-  cp -p "$HYPR_LOOK" "$HYPR_LOOK.bak.vice-vitals"
+  cp -p "$HYPR_LOOK" "$HYPR_LOOK.bak.omapulse"
   [[ -z $(tail -c1 "$HYPR_LOOK") ]] || echo >>"$HYPR_LOOK"
   cat >>"$HYPR_LOOK" <<EOF
 
@@ -163,7 +163,7 @@ EOF
   if command -v hyprctl >/dev/null && hyprctl reload >/dev/null 2>&1; then
     after=$(hyprctl configerrors 2>/dev/null || true)
     if [[ $after != "$before" ]]; then
-      cp -p "$HYPR_LOOK.bak.vice-vitals" "$HYPR_LOOK"
+      cp -p "$HYPR_LOOK.bak.omapulse" "$HYPR_LOOK"
       hyprctl reload >/dev/null 2>&1 || true
       note "Hyprland didn't accept the blur rule, so it was taken out again:"
       note "$after"
@@ -171,11 +171,11 @@ EOF
     fi
   fi
   say "Added the blur rule to $HYPR_LOOK"
-  note "Backup: $HYPR_LOOK.bak.vice-vitals"
+  note "Backup: $HYPR_LOOK.bak.omapulse"
 }
 
 uninstall() {
-  say "Removing Vice Vitals"
+  say "Removing OmaPulse"
   if [[ -e $TARGET || -L $TARGET ]]; then
     omarchy-plugin-remove "$ID" --yes
   else
@@ -207,7 +207,7 @@ uninstall() {
 
 finish() {
   echo
-  say "${BOLD}Vice Vitals is on your bar${RESET}, at the start of the right side."
+  say "${BOLD}OmaPulse is on your bar${RESET}, at the start of the right side."
   cat <<'EOF'
 
     Click            open the card
@@ -216,10 +216,10 @@ finish() {
     ⋯ in the card    look, alerts, copy a summary
 
     Pick a look from a terminal:
-      omarchy-shell aayush.vice-vitals style auto|classic|glass|vice
+      omarchy-shell aayush.omapulse style auto|classic|glass|vice
 
     Open it with a key: add to ~/.config/hypr/bindings.lua
-      o.bind("SUPER + ALT + M", "Vice Vitals", "omarchy-shell aayush.vice-vitals toggle")
+      o.bind("SUPER + ALT + M", "OmaPulse", "omarchy-shell aayush.omapulse toggle")
 
     Update: run the same command again.
 EOF

@@ -1,6 +1,6 @@
 .pragma library
 
-// Pure parsing and formatting helpers for Vitals. Nothing here touches QML,
+// Pure parsing and formatting helpers for OmaPulse. Nothing here touches QML,
 // so tests/stats.test.js can run every function under plain Node.
 
 var CLK_TCK = 100

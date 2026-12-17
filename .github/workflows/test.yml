@@ -15,7 +15,7 @@ jobs:
       - name: Parsing tests
         run: node tests/stats.test.js
       - name: Manifest is valid JSON
-        run: jq -e '.id == "aayush.vice-vitals"' manifest.json
+        run: jq -e '.id == "aayush.omapulse"' manifest.json
       - name: Installer
         run: |
           bash -n install.sh

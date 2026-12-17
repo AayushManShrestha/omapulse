@@ -1,4 +1,4 @@
-# Vice Vitals
+# OmaPulse
 
 A CPU and memory monitor for the [Omarchy](https://omarchy.org) bar, modelled on
 the macOS menu-bar monitor. It has three looks: **Classic**, **Liquid Glass** and **Vice City**.
@@ -12,7 +12,7 @@ the macOS menu-bar monitor. It has three looks: **Classic**, **Liquid Glass** an
 Paste this into a terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/AayushManShrestha/omarchy-vice-vitals/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AayushManShrestha/omapulse/main/install.sh | bash
 ```
 
 It installs the widget with Omarchy's own plugin manager and puts it at the start of
@@ -26,10 +26,10 @@ particular theme: every look carries its own colors.
 <summary>Install by hand instead</summary>
 
 ```bash
-omarchy plugin add https://github.com/AayushManShrestha/omarchy-vice-vitals.git --enable
+omarchy plugin add https://github.com/AayushManShrestha/omapulse.git --enable
 ```
 
-Update with `omarchy plugin update aayush.vice-vitals`.
+Update with `omarchy plugin update aayush.omapulse`.
 </details>
 
 ## The looks
@@ -45,7 +45,7 @@ To switch looks, use the `⋯` menu in the card or middle-click the meter. From 
 terminal:
 
 ```bash
-omarchy-shell aayush.vice-vitals style glass   # auto | classic | glass | vice
+omarchy-shell aayush.omapulse style glass   # auto | classic | glass | vice
 ```
 
 ### Frosting Liquid Glass
@@ -55,13 +55,13 @@ blur the bar's popups. The installer asks before adding this to
 `~/.config/hypr/looknfeel.lua`, and keeps a backup:
 
 ```lua
--- >>> vice-vitals: blur behind the bar's popups (Liquid Glass)
+-- >>> omapulse: blur behind the bar's popups (Liquid Glass)
 hl.layer_rule({
   match = { namespace = "^omarchy-bar$" },
   blur_popups = true,
   ignore_alpha = 0.3,
 })
--- <<< vice-vitals
+-- <<< omapulse
 ```
 
 Other popups are solid, so they look the same with it. Without the rule, Liquid
@@ -91,14 +91,14 @@ memory pressure turns critical.
 To open the card with a key, add this to `~/.config/hypr/bindings.lua`:
 
 ```lua
-o.bind("SUPER + ALT + M", "Vice Vitals", "omarchy-shell aayush.vice-vitals toggle")
+o.bind("SUPER + ALT + M", "OmaPulse", "omarchy-shell aayush.omapulse toggle")
 ```
 
 Other IPC commands are `open` and `close`.
 
 ## Settings
 
-Change these with `omarchy bar set aayush.vice-vitals <key> <value>`:
+Change these with `omarchy bar set aayush.omapulse <key> <value>`:
 
 | Key | Values | Default |
 |---|---|---|
@@ -110,16 +110,16 @@ Change these with `omarchy bar set aayush.vice-vitals <key> <value>`:
 | `showSystem` | show the temperature, clock, disk and network row | `true` |
 
 A look or alert choice made in the `⋯` menu is saved to
-`~/.local/state/omarchy/aayush.vice-vitals.json` and wins over these settings.
+`~/.local/state/omarchy/aayush.omapulse.json` and wins over these settings.
 
 ## Removing it
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/AayushManShrestha/omarchy-vice-vitals/main/install.sh | bash -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/AayushManShrestha/omapulse/main/install.sh | bash -s -- --uninstall
 ```
 
 This takes the widget off the bar, deletes it, deletes its saved choices and takes
-the blur rule back out. `omarchy plugin remove aayush.vice-vitals` does the first
+the blur rule back out. `omarchy plugin remove aayush.omapulse` does the first
 two steps alone.
 
 ## Notes
@@ -138,7 +138,7 @@ The plugin is plain QML plus one JavaScript file with all the parsing (`Stats.js
 
 ```bash
 node tests/stats.test.js                                   # parsing tests
-omarchy plugin validate ~/.config/omarchy/plugins/aayush.vice-vitals
+omarchy plugin validate ~/.config/omarchy/plugins/aayush.omapulse
 omarchy restart shell                                      # load changed QML
 ```
 

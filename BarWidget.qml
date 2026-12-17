@@ -7,14 +7,14 @@ import qs.Commons as Commons
 import qs.Ui
 import "Stats.js" as Stats
 
-// Vitals: a CPU / memory meter for the bar in the manner of the macOS menu
+// OmaPulse: a CPU / memory meter for the bar in the manner of the macOS menu
 // bar monitor, with a popup card of rings, load graph, cores, memory
 // breakdown, system tiles and top processes. Three looks: "classic" (the
 // macOS card), "glass" (macOS Liquid Glass) and "vice" (GTA VI sunset);
 // "auto" picks Vice under a gta6 / vice theme and Classic otherwise.
 BarWidget {
   id: root
-  moduleName: "aayush.vice-vitals"
+  moduleName: "aayush.omapulse"
 
   // Settings (shell.json), overridden by choices made in the popup's menu.
   readonly property string showSetting: String(setting("show", "both"))
@@ -62,7 +62,7 @@ BarWidget {
   function ipcClose() { popupOpen = false }
 
   IpcHandler {
-    target: "aayush.vice-vitals"
+    target: "aayush.omapulse"
     function toggle(): void { root.broadcast("ipcToggle") }
     function open(): void { root.broadcast("ipcOpen") }
     function close(): void { root.broadcast("ipcClose") }
@@ -87,7 +87,7 @@ BarWidget {
 
   // ---------------------------------------------------------------- state
 
-  readonly property string prefsPath: Quickshell.env("HOME") + "/.local/state/omarchy/aayush.vice-vitals.json"
+  readonly property string prefsPath: Quickshell.env("HOME") + "/.local/state/omarchy/aayush.omapulse.json"
 
   function savePrefs(change) {
     var next = {}
@@ -230,7 +230,7 @@ BarWidget {
   }
 
   function notify(headline, body) {
-    Util.execArgv(["omarchy-notification-send", "--app-name", "Vitals", "-g", look.vice ? "★" : "\u{F0EE0}", "-u", "normal", headline, body])
+    Util.execArgv(["omarchy-notification-send", "--app-name", "OmaPulse", "-g", look.vice ? "★" : "\u{F0EE0}", "-u", "normal", headline, body])
   }
 
   function t(key) { return look.vice ? strings.t("vice." + key, strings.t(key)) : strings.t(key) }
