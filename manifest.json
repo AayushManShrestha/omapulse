@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "aayush.vice-vitals",
+  "name": "Vice Vitals",
+  "version": "1.0.0",
+  "author": "Aayush",
+  "license": "MIT",
+  "description": "CPU and memory meter in the style of the macOS menu-bar monitor, with a popup of rings, load graph, cores, memory breakdown, system tiles and top processes. Three looks: Classic (macOS), Liquid Glass and Vice City (GTA VI).",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Vice Vitals",
+    "description": "CPU and memory at a glance; click for the full card, right-click for btop, middle-click to cycle Classic, Liquid Glass and Vice.",
+    "category": "Info",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "style": "auto",
+      "show": "both",
+      "interval": 2,
+      "alerts": true,
+      "cpuAlertAt": 90,
+      "showSystem": true
+    },
+    "schema": [
+      {
+        "key": "style",
+        "type": "enum",
+        "label": "Look",
+        "options": ["auto", "classic", "glass", "vice"],
+        "defaultValue": "auto",
+        "description": "classic copies the macOS card, glass is macOS Liquid Glass (frosted, see-through), vice is the GTA VI sunset look. Every look carries its own colors, so any theme works; auto picks vice when the theme's name has gta or vice in it, classic otherwise. A choice made in the popup's ⋯ menu wins over this."
+      },
+      {
+        "key": "show",
+        "type": "enum",
+        "label": "Show in bar",
+        "options": ["both", "cpu", "memory"],
+        "defaultValue": "both",
+        "description": "Which meters appear in the bar."
+      },
+      {
+        "key": "interval",
+        "type": "integer",
+        "label": "Refresh every (seconds)",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "defaultValue": 2,
+        "description": "How often to read the CPU and memory."
+      },
+      {
+        "key": "alerts",
+        "type": "boolean",
+        "label": "High-usage alerts",
+        "defaultValue": true,
+        "description": "Notify when the CPU stays high for 30 seconds or memory pressure turns critical."
+      },
+      {
+        "key": "cpuAlertAt",
+        "type": "integer",
+        "label": "CPU alert at (%)",
+        "min": 50,
+        "max": 100,
+        "step": 5,
+        "defaultValue": 90,
+        "description": "The CPU load that counts as high."
+      },
+      {
+        "key": "showSystem",
+        "type": "boolean",
+        "label": "System tiles",
+        "defaultValue": true,
+        "description": "Show temperature, clock, disk and network in the popup."
+      }
+    ]
+  }
+}

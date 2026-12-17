@@ -1,0 +1,22 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Parsing tests
+        run: node tests/stats.test.js
+      - name: Manifest is valid JSON
+        run: jq -e '.id == "aayush.vice-vitals"' manifest.json
+      - name: Installer
+        run: |
+          bash -n install.sh
+          shellcheck install.sh
